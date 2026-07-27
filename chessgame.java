@@ -1,54 +1,43 @@
+class ChessGameA {
 
-// Abstract base class demonstrating Abstraction & Encapsulation
-abstract class Piece {
-    private String color; // "White" or "Black"
+    char[][] board = {
+        {'r','n','b','q','k','b','n','r'},
+        {'p','p','p','p','p','p','p','p'},
+        {'.','.','.','.','.','.','.','.'},
+        {'.','.','.','.','.','.','.','.'},
+        {'.','.','.','.','.','.','.','.'},
+        {'.','.','.','.','.','.','.','.'},
+        {'P','P','P','P','P','P','P','P'},
+        {'R','N','B','Q','K','B','N','R'}
+    }; 
 
-    public Piece(String color) {
-        this.color = color;
+    void displayBoard() {
+        for (int i = 0; i < 8; i++) {
+            System.out.print((8 - i) + " ");
+            for (int j = 0; j < 8; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
+        System.out.println("  a b c d e f g h");
     }
 
-    public String getColor() {
-        return color;
+    void movePawn() {
+        board[6][4] = '.';   // e2 empty
+        board[4][4] = 'P';   // e4
+        System.out.println("\nPawn moved from e2 to e4\n");
     }
 
-    // Abstract method demonstrating Polymorphism
-    public abstract boolean isValidMove(int startX, int startY, int endX, int endY);
-}
-
-// Inherited subclass: Rook
-class Rook extends Piece {
-    public Rook(String color) {
-        super(color);
-    }
-
-    @Override
-    public boolean isValidMove(int startX, int startY, int endX, int endY) {
-        // Rook moves straight horizontally or vertically
-        return startX == endX || startY == endY;
-    }
-}
-
-// Inherited subclass: Knight
-class Knight extends Piece {
-    public Knight(String color) {
-        super(color);
-    }
-
-    @Override
-    public boolean isValidMove(int startX, int startY, int endX, int endY) {
-        // Knight moves in an 'L' shape (2x1 or 1x2)
-        int dx = Math.abs(startX - endX);
-        int dy = Math.abs(startY - endY);
-        return (dx == 1 && dy == 2) || (dx == 2 && dy == 1);
-    }
-}
-
-public class ChessGame {
     public static void main(String[] args) {
-        Piece whiteRook = new Rook("White");
-        Piece blackKnight = new Knight("Black");
+        ChessGame game = new ChessGame();
 
-        System.out.println("Rook move (0,0 to 0,5): " + whiteRook.isValidMove(0, 0, 0, 5));
-        System.out.println("Knight move (0,0 to 1,2): " + blackKnight.isValidMove(0, 0, 1, 2));
+        System.out.println("=== Chess Game Using OOP ===");
+        System.out.println("\nInitial Board:");
+        game.displayBoard();
+
+        game.movePawn();
+
+        System.out.println("Board After Move:");
+        game.displayBoard();
     }
 }

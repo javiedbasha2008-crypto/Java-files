@@ -24,19 +24,24 @@ class PiCalculator {
     }
 }
 
-public class Main {
+public class PiCalculation {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("=== Pi Calculator using Access Specifiers ===");
         System.out.print("Enter the number of terms for Pi approximation: ");
-        int terms = sc.nextInt();
+        int terms = sc.nextInt(); 
+
         PiCalculator obj = new PiCalculator(terms);
+
         System.out.println("\nPublic Method - Displaying Result:");
         obj.displayPi();
+
         System.out.println("\nProtected Method - Displaying Precision Info:");
         obj.displayInfo(terms);
+
         System.out.println("\nPrivate Data - Accessed only within class:");
         obj.showData();
+
         sc.close();
     }
 }

@@ -1,179 +1,99 @@
 import java.util.*;
 
-// Class representing a Student
-class Student {
-    private int rollNo;
-    private String name;
-    private double marks;
-
-    public Student(int rollNo, String name, double marks) {
-        this.rollNo = rollNo;
-        this.name = name;
-        this.marks = marks;
-    }
-
-    public int getRollNo() {
-        return rollNo;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public double getMarks() {
-        return marks;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setMarks(double marks) {
-        this.marks = marks;
-    }
-
-    @Override
-    public String toString() {
-        return String.format("Roll No: %-5d | Name: %-15s | Marks: %.2f", rollNo, name, marks);
-    }
-}
-
-// Management System handling CRUD Operations
-class StudentManager {
-    private List<Student> studentList;
-    private Map<Integer, Student> studentMap;
-
-    public StudentManager() {
-        studentList = new ArrayList<>();
-        studentMap = new HashMap<>();
-    }
-
-    // 1. Add Student
-    public void addStudent(int rollNo, String name, double marks) {
-        if (studentMap.containsKey(rollNo)) {
-            System.out.println("❌ Error: Student with Roll No " + rollNo + " already exists!");
-            return;
-        }
-        Student student = new Student(rollNo, name, marks);
-        studentList.add(student);
-        studentMap.put(rollNo, student);
-        System.out.println("✅ Student added successfully!");
-    }
-
-    // 2. Update Student
-    public void updateStudent(int rollNo, String newName, double newMarks) {
-        if (!studentMap.containsKey(rollNo)) {
-            System.out.println("❌ Error: Student with Roll No " + rollNo + " not found.");
-            return;
-        }
-        Student student = studentMap.get(rollNo);
-        student.setName(newName);
-        student.setMarks(newMarks);
-        System.out.println("✅ Student details updated successfully!");
-    }
-
-    // 3. Search Student (O(1) using HashMap)
-    public void searchStudent(int rollNo) {
-        if (studentMap.containsKey(rollNo)) {
-            System.out.println("\n🔍 Record Found:");
-            System.out.println(studentMap.get(rollNo));
-        } else {
-            System.out.println("❌ Student with Roll No " + rollNo + " not found.");
-        }
-    }
-
-    // 4. Delete Student
-    public void deleteStudent(int rollNo) {
-        if (!studentMap.containsKey(rollNo)) {
-            System.out.println("❌ Error: Student with Roll No " + rollNo + " not found.");
-            return;
-        }
-        Student student = studentMap.remove(rollNo);
-        studentList.remove(student);
-        System.out.println("✅ Student record removed successfully!");
-    }
-
-    // 5. Display All Students
-    public void displayAll() {
-        if (studentList.isEmpty()) {
-            System.out.println("⚠️ No student records available.");
-            return;
-        }
-        System.out.println("\n--- 📋 ALL STUDENT RECORDS ---");
-        for (Student s : studentList) {
-            System.out.println(s);
-        }
-    }
-}
-
-// Main Class
 public class StudentRecordSystem {
+
+    static class Student {
+        int roll;
+        String name;
+        double percentage;
+
+        Student(int roll, String name, double percentage) {
+            this.roll = roll;
+            this.name = name;
+            this.percentage = percentage;
+        }
+    }
+
+    static void printTable(ArrayList<Student> list) {
+        System.out.println("-----------------------------------");
+        System.out.printf("%-8s%-10s%-10s%n", "Roll", "Name", "Percentage");
+        System.out.println("-----------------------------------");
+        for (Student s : list) {
+            System.out.printf("%-8d%-10s%-10.1f%n", s.roll, s.name, s.percentage);
+        }
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        StudentManager manager = new StudentManager();
+        ArrayList<Student> studentList = new ArrayList<>();
 
-        while (true) {
-            System.out.println("\n=================================");
-            System.out.println(" STUDENT RECORD MANAGEMENT SYSTEM");
-            System.out.println("=================================");
-            System.out.println("1. Add Student");
-            System.out.println("2. Update Student");
-            System.out.println("3. Search Student");
-            System.out.println("4. Delete Student");
-            System.out.println("5. Display All Students");
-            System.out.println("6. Exit");
-            System.out.print("Enter your choice (1-6): ");
+        System.out.print("Enter number of students: ");
+        int n = Integer.parseInt(sc.nextLine().trim());
 
-            int choice = sc.nextInt();
-            sc.nextLine(); // consume newline
+        for (int i = 0; i < n; i++) {
+            System.out.println("Enter details for student " + (i + 1));
+            System.out.print("Roll No: ");
+            int roll = Integer.parseInt(sc.nextLine().trim());
+            System.out.print("Name: ");
+            String name = sc.nextLine().trim();
+            System.out.print("Percentage: ");
+            double percentage = Double.parseDouble(sc.nextLine().trim());
+            studentList.add(new Student(roll, name, percentage));
+        }
 
-            switch (choice) {
-                case 1:
-                    System.out.print("Enter Roll Number: ");
-                    int addRoll = sc.nextInt();
-                    sc.nextLine();
-                    System.out.print("Enter Name: ");
-                    String addName = sc.nextLine();
-                    System.out.print("Enter Marks: ");
-                    double addMarks = sc.nextDouble();
-                    manager.addStudent(addRoll, addName, addMarks);
-                    break;
+        System.out.println();
+        System.out.println("Student Records (ArrayList)");
+        System.out.println();
+        printTable(studentList);
 
-                case 2:
-                    System.out.print("Enter Roll Number to Update: ");
-                    int upRoll = sc.nextInt();
-                    sc.nextLine();
-                    System.out.print("Enter New Name: ");
-                    String upName = sc.nextLine();
-                    System.out.print("Enter New Marks: ");
-                    double upMarks = sc.nextDouble();
-                    manager.updateStudent(upRoll, upName, upMarks);
-                    break;
+        System.out.print("Enter Roll No to search: ");
+        int searchRoll = Integer.parseInt(sc.nextLine().trim());
 
-                case 3:
-                    System.out.print("Enter Roll Number to Search: ");
-                    int searchRoll = sc.nextInt();
-                    manager.searchStudent(searchRoll);
-                    break;
-
-                case 4:
-                    System.out.print("Enter Roll Number to Delete: ");
-                    int delRoll = sc.nextInt();
-                    manager.deleteStudent(delRoll);
-                    break;
-
-                case 5:
-                    manager.displayAll();
-                    break;
-
-                case 6:
-                    System.out.println("Exiting System... Thank you!");
-                    sc.close();
-                    System.exit(0);
-
-                default:
-                    System.out.println("❌ Invalid choice! Please try again.");
+        Student found = null;
+        for (Student s : studentList) {
+            if (s.roll == searchRoll) {
+                found = s;
+                break;
             }
         }
+
+        System.out.println();
+        System.out.println("Searching for Roll No : " + searchRoll);
+        System.out.println();
+
+        if (found != null) {
+            System.out.println("Record Found");
+            System.out.println();
+            System.out.println("Roll No   : " + found.roll);
+            System.out.println("Name      : " + found.name);
+            System.out.println("Percentage: " + found.percentage);
+        } else {
+            System.out.println("Record Not Found");
+        }
+
+        if (!studentList.isEmpty()) {
+            studentList.remove(0);
+        }
+
+        System.out.println();
+        System.out.println("After Removing First Student");
+        System.out.println();
+        printTable(studentList); 
+
+        LinkedHashMap<Integer, Student> studentMap = new LinkedHashMap<>();
+        for (Student s : studentList) {
+            studentMap.put(s.roll, s);
+        }
+
+        System.out.println();
+        System.out.println("Student Records (HashMap)");
+        System.out.println();
+        System.out.println("-----------------------------------");
+        for (Map.Entry<Integer, Student> entry : studentMap.entrySet()) {
+            Student s = entry.getValue();
+            System.out.printf("%d -> %s (%.1f%%)%n", s.roll, s.name, s.percentage);
+        }
+
+        sc.close();
     }
 }
